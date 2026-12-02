@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ashonlogist-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "api.ashonlogist.website",
+      "custom_domain": true
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ashonlogist-api-db",
+      "database_id": "5c1ee9d5-fe9f-41d7-a67e-0773beb089d2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Ashonlogist API",
+    "APP_ENV": "production",
+    "API_VERSION": "v1",
+    "CORS_ORIGINS": "https://ashonlogist.website,https://hub.ashonlogist.website"
+  }
+}
