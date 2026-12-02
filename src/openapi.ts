@@ -42,6 +42,18 @@ export const openapi = {
     },
   },
   paths: {
+    "/": {
+      get: {
+        summary: "Landing page (HTML for browsers, JSON for API clients)",
+        responses: { "200": { description: "Service info or landing page" } },
+      },
+    },
+    "/docs": {
+      get: {
+        summary: "Interactive API reference",
+        responses: { "200": { description: "HTML documentation" } },
+      },
+    },
     "/health": {
       get: {
         summary: "Liveness probe",

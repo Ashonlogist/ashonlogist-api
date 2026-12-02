@@ -19,6 +19,7 @@ import {
 } from "./lib/db";
 import { toPublicKey, type ApiKeyRow, type Env } from "./lib/types";
 import { openapi } from "./openapi";
+import { docsPage, landingPage } from "./pages";
 
 type Variables = {
   requestId: string;
@@ -105,15 +106,21 @@ const apiKeyAuth = async (c: any, next: any) => {
   await next();
 };
 
-app.get("/", (c) =>
-  c.json({
+// Browsers get a human-friendly landing page; API clients still get JSON.
+app.get("/", (c) => {
+  const accept = c.req.header("accept") ?? "";
+  if (accept.includes("text/html")) return c.html(landingPage(c.env));
+  return c.json({
     name: c.env.APP_NAME ?? "Ashonlogist API",
     version: c.env.API_VERSION ?? "v1",
     environment: c.env.APP_ENV ?? "production",
-    docs: "/openapi.json",
+    docs: "/docs",
+    openapi: "/openapi.json",
     health: "/health",
-  }),
-);
+  });
+});
+
+app.get("/docs", (c) => c.html(docsPage(c.env)));
 
 app.get("/health", (c) =>
   c.json({

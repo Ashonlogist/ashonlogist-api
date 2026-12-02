@@ -11,7 +11,8 @@ Shared backend for the Ashonlogist ecosystem, served at **https://api.ashonlogis
 
 | Method | Path | Auth | Purpose |
 | --- | --- | --- | --- |
-| GET | `/` | none | Service info |
+| GET | `/` | none | Landing page (HTML) or JSON service info |
+| GET | `/docs` | none | Interactive API reference |
 | GET | `/health` | none | Liveness probe |
 | GET | `/openapi.json` | none | OpenAPI 3.1 spec |
 | GET | `/v1` | none | Endpoint index |
